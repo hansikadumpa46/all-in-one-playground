@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Signed-in pages live under `src/routes/_authenticated/` (client-only) and read data with the browser client in `src/lib/queries.ts`; access is enforced by row-level security. Why: the session is in the browser.
+- Orders are created and moved only through the `place_order` and `update_order_status` database functions; `src/lib/orders.ts` mirrors the status rules for the UI. Why: stock, totals and notifications must change together.
+- Roles (`farmer`/`consumer`) live in `user_roles`, set by the signup trigger. Private contact details live in `profile_private`, never on `profiles`. Why: profiles are readable by all signed-in users.
+- All UI text goes through `src/lib/i18n.tsx` (`t(key)`); add the English and Telugu strings together. Why: Telugu must stay complete.
+- Uploaded photos go to the private `farm-media` bucket under `<user id>/…` and are shown through long-lived signed links (`src/lib/upload.ts`). Why: the workspace blocks public buckets.
